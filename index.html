@@ -3,115 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Palma Family Reunion — Attendance Check-In</title>
+  <title>Palma Family Reunion 2026</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --primary: #8b2635;
-      --primary-dark: #681824;
-      --accent: #d4a359;
+      --primary: #8b1e24;
+      --primary-dark: #6b151a;
+      --gold: #d4af37;
+      --card-bg: rgba(255, 255, 255, 0.92);
       --text: #1f2937;
       --muted: #6b7280;
-      --card-bg: rgba(255, 252, 247, 0.90);
-      --border: rgba(139, 38, 53, 0.18);
-      --danger: #b91c1c;
+      --border: #d1d5db;
       --success: #15803d;
+      --danger: #b91c1c;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background: #4b151e;
-    }
-
-    .bg-layer {
-      position: fixed;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      z-index: 0;
-      background: linear-gradient(145deg, #681824 0%, #8b2635 45%, #b4693a 100%);
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2c0b0e 0%, #5c161b 55%, #1e293b 100%);
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
-      animation: kenBurns 24s ease-in-out infinite alternate;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    @keyframes kenBurns {
-      0%   { transform: scale(1) translate(0, 0); }
-      50%  { transform: scale(1.06) translate(-1.5%, -1%); }
-      100% { transform: scale(1.1) translate(1.5%, 1%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-layer { animation: none; }
-    }
-
-    .page-wrap {
-      width: 100%;
-      min-height: 100dvh;
+      background-attachment: fixed;
+      color: var(--text);
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 16px 14px 28px;
+      align-items: flex-start;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      margin: 12px auto 32px;
       position: relative;
-      z-index: 1;
-      background: rgba(0, 0, 0, 0.28);
     }
 
-    .top-bar {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 14px;
+    .admin-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary);
+      border: 1px solid rgba(0,0,0,0.12);
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(255, 252, 247, 0.94);
-      color: var(--primary-dark);
+      padding: 8px 14px;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    }
-
-    .icon-btn {
-      width: 44px;
-      padding: 0;
-      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 50;
     }
 
     .card {
-      width: 100%;
-      max-width: 460px;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
-      border: 1px solid rgba(255,255,255,0.55);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .header {
@@ -119,925 +71,659 @@
       margin-bottom: 18px;
     }
 
-    .header h1 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.2;
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
-
-    .header .subtitle {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .roots-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(139, 38, 53, 0.08);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .roots-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .badge {
+      display: inline-block;
+      background: rgba(139, 30, 36, 0.1);
       color: var(--primary);
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
-    .roots-names {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
       line-height: 1.35;
     }
 
-    .field { margin-bottom: 16px; }
-
-    .field label.field-title {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .req { color: var(--danger); }
-
-    select, input[type="text"], input[type="password"], input[type="url"] {
-      width: 100%;
-      min-height: 46px;
+    .roots-box {
+      background: rgba(139, 30, 36, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
       padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #d1d5db;
-      background: #ffffff;
-      font-size: 16px;
-      color: var(--text);
-      outline: none;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
-    select:focus, input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(139, 38, 53, 0.14);
-    }
+    .form-group { margin-bottom: 14px; }
 
-    .level-group { display: grid; gap: 10px; }
-
-    .level-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 1.5px solid #d1d5db;
-      cursor: pointer;
-      min-height: 48px;
-    }
-
-    .level-card input[type="radio"] {
-      margin-top: 3px;
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .level-card.selected {
-      border-color: var(--primary);
-      background: rgba(139, 38, 53, 0.05);
-    }
-
-    .level-title { font-size: 15px; font-weight: 700; color: var(--text); }
-    .level-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    .error-text {
-      display: none;
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--danger);
+    label {
+      display: block;
+      font-size: 0.85rem;
       font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
     }
-    .error-text.show { display: block; }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .radio-card input { display: none; }
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: rgba(139, 30, 36, 0.08);
+    }
+
+    .radio-title { font-weight: 700; font-size: 0.92rem; color: var(--primary); }
+    .radio-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     .btn {
       width: 100%;
-      min-height: 48px;
+      padding: 13px;
       border: none;
-      border-radius: 14px;
-      font-size: 16px;
+      border-radius: 10px;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 12px 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      margin-top: 6px;
+      transition: opacity 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(139, 38, 53, 0.28);
-    }
-    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); }
-    .btn-danger { background: var(--danger); color: #ffffff; }
-    .btn-sm { min-height: 40px; font-size: 13px; padding: 8px 12px; border-radius: 10px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .btn-danger { background: var(--danger); color: #fff; }
 
-    .camera-section {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(139, 38, 53, 0.16);
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
       text-align: center;
     }
+    .status-ok { display: block; background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
+    .status-err { display: block; background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    .status-info { display: block; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
 
-    .camera-preview {
-      display: none;
-      max-width: 100%;
-      max-height: 180px;
+    .hidden { display: none !important; }
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 18px 0;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      background: #fff;
       border-radius: 12px;
-      margin: 10px auto 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      border: 1px solid var(--border);
+      margin-top: 10px;
     }
 
-    .footer-count {
-      text-align: center;
-      margin-top: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .sync-badge {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(21, 128, 61, 0.12);
-      color: var(--success);
-    }
-    .sync-badge.warn { background: rgba(185, 28, 28, 0.12); color: var(--danger); }
-
-    .confirm-box { display: none; text-align: center; }
-    .confirm-box.show { display: block; }
-
-    .confirm-summary {
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0 18px;
-      font-size: 14px;
-      line-height: 1.7;
-      word-break: break-word;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(0, 0, 0, 0.62);
-      padding: 14px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 20px 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-      position: relative;
-    }
-
-    .modal-header {
+    .stats-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f9fafb;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .modal-header h2 { margin: 0; font-size: 19px; color: var(--primary-dark); }
 
-    .close-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: #f3f4f6;
-      font-size: 20px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .section {
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: #fafafa;
-    }
-    .section h3 { margin: 0 0 8px; font-size: 15px; color: var(--primary-dark); }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin-top: 10px;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      background: #ffffff;
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 420px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; text-align: left; }
-    th { background: #f9fafb; font-weight: 700; }
-
-    .qr-preview {
-      display: flex;
-      justify-content: center;
-      padding: 14px;
-      background: #ffffff;
-      border-radius: 12px;
-      margin: 12px 0;
-    }
-
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-row .btn { flex: 1; min-width: 120px; }
-
-    .note {
-      font-size: 12px;
+    .small-note {
+      font-size: 0.76rem;
       color: var(--muted);
-      margin: 6px 0 0;
-      line-height: 1.4;
-      word-break: break-word;
+      margin-top: 4px;
+      line-height: 1.35;
     }
-    .note a { color: var(--primary); font-weight: 700; }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="bg-layer" id="bgLayer"></div>
+  <button id="adminToggleBtn" class="admin-toggle" type="button">Admin</button>
 
-  <div class="page-wrap">
-    <div class="top-bar">
-      <button type="button" class="pill-btn" id="openQrBtn">Show QR</button>
-      <button type="button" class="pill-btn icon-btn" id="openSettingsBtn" aria-label="Admin Settings">⚙️</button>
-    </div>
-
-    <main class="card">
+  <div class="container">
+    <!-- GUEST CHECK-IN VIEW -->
+    <div id="guestCard" class="card">
       <div class="header">
+        <div class="badge" id="eventDateBadge">December 26, 2026</div>
         <h1>Palma Family Reunion</h1>
-        <p class="subtitle">Attendance Check-In</p>
-        <div class="roots-box">
-          <div class="roots-label">Family Roots (Fixed)</div>
-          <div class="roots-names">Amamang Filomeno Palma &amp; Inanang Crispina Pandy-Palma</div>
-        </div>
-        <div id="syncBadge" class="sync-badge warn">Local mode — add /exec URL in Settings</div>
+        <p class="subtitle">Guest Attendance Check-In</p>
       </div>
 
-      <form id="checkinForm" novalidate>
-        <div class="field">
-          <label class="field-title" for="trunkSelect">Trunk (Family Branch) <span class="req">*</span></label>
-          <select id="trunkSelect" required>
-            <option value="">-- Select your Trunk --</option>
-            <option value="1. Victoria – Simeon">1. Victoria – Simeon</option>
-            <option value="2. Remedios">2. Remedios</option>
-            <option value="3. Rafael – Melitona">3. Rafael – Melitona</option>
-            <option value="4. Precioso – Eufracina">4. Precioso – Eufracina</option>
-            <option value="5. Conrado – Elisa / Angelita">5. Conrado – Elisa / Angelita</option>
-            <option value="6. Cesar – Gloria">6. Cesar – Gloria</option>
-            <option value="7. Rosauro – Cristeta">7. Rosauro – Cristeta</option>
+      <div class="roots-box">
+        <strong>Roots:</strong> Amamang Filomeno Palma &amp; Inanang Crispina Pandy-Palma
+      </div>
+
+      <form id="checkinForm">
+        <div class="form-group">
+          <label for="trunkBranch">Trunk Branch</label>
+          <select id="trunkBranch" required>
+            <option value="">-- Select your Trunk Branch --</option>
+            <option value="Victoria – Simeon">Victoria – Simeon</option>
+            <option value="Remedios">Remedios</option>
+            <option value="Rafael – Melitona">Rafael – Melitona</option>
+            <option value="Precioso – Eufracina">Precioso – Eufracina</option>
+            <option value="Conrado – Elisa / Angelita">Conrado – Elisa / Angelita</option>
+            <option value="Cesar – Gloria">Cesar – Gloria</option>
+            <option value="Rosauro – Cristeta">Rosauro – Cristeta</option>
           </select>
-          <div class="error-text" id="trunkError">Please select your Trunk (family branch).</div>
         </div>
 
-        <div class="field">
-          <label class="field-title">Attendee Level <span class="req">*</span></label>
-          <div class="level-group" id="levelGroup">
-            <label class="level-card" data-level="Branch">
-              <input type="radio" name="attendeeLevel" value="Branch" />
-              <div>
-                <div class="level-title">Branch</div>
-                <div class="level-desc">Direct children of the Trunk listed above</div>
-              </div>
+        <div class="form-group">
+          <label>Attendee Level</label>
+          <div class="radio-grid">
+            <label class="radio-card selected" id="levelBranchCard">
+              <input type="radio" name="attendeeLevel" value="Branch" checked />
+              <div class="radio-title">Branch</div>
+              <div class="radio-desc">Direct child of Trunk</div>
             </label>
-            <label class="level-card" data-level="Fruit">
+            <label class="radio-card" id="levelFruitCard">
               <input type="radio" name="attendeeLevel" value="Fruit" />
-              <div>
-                <div class="level-title">Fruit</div>
-                <div class="level-desc">Grandchildren and great-grandchildren</div>
-              </div>
+              <div class="radio-title">Fruit</div>
+              <div class="radio-desc">Grandchild / Great-grandchild</div>
             </label>
           </div>
-          <div class="error-text" id="levelError">Please choose Branch or Fruit.</div>
         </div>
 
-        <div class="field">
-          <label class="field-title" for="fullNameInput">Full Name <span class="req">*</span></label>
-          <input type="text" id="fullNameInput" placeholder="Enter your full name" autocomplete="name" required />
-          <div class="error-text" id="nameError">Please enter your full name.</div>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Juan Dela Cruz" required />
         </div>
 
-        <div class="error-text" id="submitError" style="margin-bottom:10px;text-align:center;"></div>
-        <button type="submit" class="btn btn-primary" id="submitBtn">Check In Attendance</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">Check In Now</button>
       </form>
 
-      <section id="confirmBox" class="confirm-box">
-        <h2 style="margin:0 0 6px;color:var(--success);">Welcome Home!</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Your attendance has been recorded.</p>
-        <div class="confirm-summary" id="confirmSummary"></div>
-        <button type="button" class="btn btn-primary" id="checkInAnotherBtn">Check In Another Guest</button>
-      </section>
-
-      <section class="camera-section">
-        <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:var(--primary-dark);">📸 Share a Reunion Photo</p>
-        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
-        <button type="button" class="btn btn-secondary" id="openCameraBtn" style="min-height:46px;">
-          Open Camera &amp; Upload to Drive
-        </button>
-        <p id="cameraStatus" class="note"></p>
-        <img id="cameraPreview" class="camera-preview" alt="Captured photo preview" />
-      </section>
-
-      <div class="footer-count" id="totalCountLabel">Total Checked In: 0</div>
-    </main>
-  </div>
-
-  <!-- QR Modal -->
-  <div class="modal-backdrop" id="qrModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Scan to Check In</h2>
-        <button type="button" class="close-btn" data-close="qrModal">&times;</button>
-      </div>
-      <div class="qr-preview" id="qrDisplay"></div>
-      <button type="button" class="btn btn-primary" id="downloadQrBtn">Download QR PNG</button>
-      <p class="note" style="text-align:center;" id="qrUrlNote"></p>
+      <div id="guestStatus" class="status-msg"></div>
+      <div id="syncIndicator" class="sync-pill"></div>
     </div>
-  </div>
 
-  <!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Admin Login</h2>
-        <button type="button" class="close-btn" data-close="loginModal">&times;</button>
+    <!-- ADMIN LOGIN VIEW -->
+    <div id="loginCard" class="card hidden">
+      <div class="header">
+        <h1>Admin Login</h1>
+        <p class="subtitle">Manage central Google Sheet sync &amp; guest QR code</p>
       </div>
-      <p class="note" style="margin-bottom:12px;">Enter admin credentials to access reunion settings, attendance logs, Google Sheets &amp; Drive sync, background photo, and QR code tools.</p>
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label class="field-title" for="loginUser">Username</label>
-          <input type="text" id="loginUser" autocomplete="username" required />
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" placeholder="admin" required />
         </div>
-        <div class="field">
-          <label class="field-title" for="loginPass">Password / PIN</label>
-          <input type="password" id="loginPass" autocomplete="current-password" required />
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="••••" required />
         </div>
-        <div class="error-text" id="loginError" style="margin-bottom:10px;">Invalid username or password/PIN.</div>
-        <button type="submit" class="btn btn-primary">Unlock Settings</button>
+        <button type="submit" class="btn btn-primary">Log In</button>
+        <button type="button" id="cancelLoginBtn" class="btn btn-secondary">Back to Check-In</button>
       </form>
+      <div id="loginStatus" class="status-msg"></div>
     </div>
-  </div>
 
-  <!-- Admin Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2>Admin Settings</h2>
-          <p class="note" style="margin:0;">Palma Family Reunion Management</p>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Log Out</button>
-          <button type="button" class="close-btn" data-close="settingsModal">&times;</button>
-        </div>
+    <!-- ADMIN PANEL VIEW -->
+    <div id="adminCard" class="card hidden">
+      <div class="header">
+        <h1>Organizer Setup</h1>
+        <p class="subtitle">One-time configuration &amp; centralized register</p>
       </div>
 
-      <div class="section">
-        <h3>1. Google Sheets &amp; Drive Sync</h3>
+      <div class="form-group">
+        <label for="scriptUrlInput">Google Apps Script Web App URL (/exec)</label>
         <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="saveScriptUrlBtn">Save &amp; Sync</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="refreshLogBtn">Refresh Log</button>
-        </div>
-        <p class="note" id="syncStatusNote">Paste your Apps Script Web App URL ending in /exec so all phones save check-ins to Google Sheets and photos to Google Drive.</p>
+        <p class="small-note">Paste your deployed Web App URL here. It will automatically be baked into the Guest QR code below.</p>
       </div>
 
-      <div class="section">
-        <h3>2. Attendance Log</h3>
-        <p class="note" id="adminTotalLabel">Total recorded: 0 guests</p>
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Export to CSV</button>
-          <button type="button" class="btn btn-danger btn-sm" id="clearPromptBtn">Clear All Check-Ins</button>
-        </div>
-        <div id="clearConfirmBox" style="display:none;margin-top:10px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
-          <p style="margin:0 0 8px;font-size:13px;color:var(--danger);font-weight:700;">Delete all recorded check-ins permanently?</p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary btn-sm" id="cancelClearBtn">Cancel</button>
-            <button type="button" class="btn btn-danger btn-sm" id="confirmClearBtn">Yes, Delete All</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Name</th><th>Trunk</th><th>Level</th><th>Timestamp</th><th>Photo</th></tr>
-            </thead>
-            <tbody id="logTableBody">
-              <tr><td colspan="5" style="text-align:center;color:var(--muted);">No check-ins recorded yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="form-group">
+        <label for="eventDateInput">Event Date Label</label>
+        <input type="text" id="eventDateInput" placeholder="December 26, 2026" />
       </div>
 
-      <div class="section">
-        <h3>3. Background Photo (Animated)</h3>
-        <input type="file" id="bgFileInput" accept="image/*" style="width:100%;margin-bottom:8px;font-size:13px;" />
-        <input type="url" id="bgUrlInput" placeholder="https://example.com/reunion-photo.jpg" />
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="applyBgUrlBtn">Apply URL</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="resetBgBtn">Reset Default</button>
-        </div>
+      <div class="form-group">
+        <label for="bgUrlInput">Background Image URL (optional)</label>
+        <input type="url" id="bgUrlInput" placeholder="https://..." />
       </div>
 
-      <div class="section">
-        <h3>4. QR Code Generator (Canva Ready)</h3>
-        <input type="url" id="qrTargetInput" placeholder="https://your-username.github.io/palma-reunion-2026/" />
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-secondary btn-sm" id="updateQrBtn">Update QR</button>
-          <button type="button" class="btn btn-primary btn-sm" id="downloadQrSettingsBtn">Download QR PNG</button>
-        </div>
+      <button type="button" id="saveSettingsBtn" class="btn btn-primary">Save Settings &amp; Sync</button>
+      <div id="adminStatus" class="status-msg"></div>
+
+      <div class="divider"></div>
+
+      <label>Shareable Guest QR Code</label>
+      <p class="small-note">Guests scanning this QR code go straight to the check-in form connected to your Google Sheet (Admin button hidden).</p>
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <p id="qrUrlPreview" class="small-note" style="word-break:break-all; text-align:center; margin-top:8px;"></p>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" id="downloadQrBtn" class="btn btn-secondary">Download QR</button>
+        <button type="button" id="copyQrLinkBtn" class="btn btn-secondary">Copy Link</button>
       </div>
 
-      <div class="section">
-        <h3>5. Admin Credentials</h3>
-        <div class="field" style="margin-bottom:8px;">
-          <label class="field-title" for="newAdminUser" style="font-size:12px;">New Username</label>
-          <input type="text" id="newAdminUser" />
-        </div>
-        <div class="field" style="margin-bottom:8px;">
-          <label class="field-title" for="newAdminPass" style="font-size:12px;">New Password / PIN</label>
-          <input type="password" id="newAdminPass" />
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="saveCredsBtn">Save Credentials</button>
-        <p class="note" id="credsMsg"></p>
+      <div class="divider"></div>
+
+      <label>Attendance Register</label>
+      <div class="stats-row">
+        <span>Saved in Sheet: <strong id="sheetCount">-</strong></span>
+        <span>Local Backup: <strong id="localCount">0</strong></span>
       </div>
+      <div class="btn-row">
+        <button type="button" id="refreshCountBtn" class="btn btn-secondary">Refresh Count</button>
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+      </div>
+      <button type="button" id="clearLocalBtn" class="btn btn-danger" style="margin-top:8px;">Clear Local Backup</button>
+
+      <div class="divider"></div>
+
+      <label>Change Admin Password</label>
+      <div class="form-group">
+        <input type="text" id="newAdminUser" placeholder="New username (default: admin)" />
+      </div>
+      <div class="form-group">
+        <input type="password" id="newAdminPass" placeholder="New password" />
+      </div>
+      <button type="button" id="saveCredsBtn" class="btn btn-secondary">Update Credentials</button>
+
+      <div class="divider"></div>
+      <button type="button" id="logoutBtn" class="btn btn-secondary">Log Out &amp; Return to Check-In</button>
     </div>
   </div>
 
   <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW BEFORE UPLOADING TO GITHUB:
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbya6IInMYxWcNVSsC0nR1jGwbpfR_bhh3otr-jos1u1N2K0YQINHQg0KcaoE4RSp7Mb/exec";
+    const params = new URLSearchParams(window.location.search);
+    const isGuestMode = params.get('guest') === '1';
+    const urlApi = params.get('api');
 
-    const STORAGE_KEYS = {
-      checkins: 'palma_checkins_v3',
-      creds: 'palma_admin_creds_v3',
-      bg: 'palma_bg_v3',
-      qrUrl: 'palma_qr_url_v3',
-      scriptUrl: 'palma_script_url_v3'
-    };
+    // Keys
+    const KEY_SCRIPT_URL = 'palma_script_url';
+    const KEY_EVENT_DATE = 'palma_event_date';
+    const KEY_BG_URL = 'palma_bg_url';
+    const KEY_LOCAL_LOG = 'palma_local_attendance';
+    const KEY_ADMIN_USER = 'palma_admin_user';
+    const KEY_ADMIN_PASS = 'palma_admin_pass';
 
-    const $ = (id) => document.getElementById(id);
+    let activeScriptUrl = urlApi ? decodeURIComponent(urlApi) : (localStorage.getItem(KEY_SCRIPT_URL) || '');
+    let qrInstance = null;
 
-    const getScriptUrl = () => (localStorage.getItem(STORAGE_KEYS.scriptUrl) || DEFAULT_SCRIPT_URL).trim();
+    // DOM Elements
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+    const guestCard = document.getElementById('guestCard');
+    const loginCard = document.getElementById('loginCard');
+    const adminCard = document.getElementById('adminCard');
+    const eventDateBadge = document.getElementById('eventDateBadge');
+    const syncIndicator = document.getElementById('syncIndicator');
 
-    const getCreds = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.creds));
-        if (saved && saved.user && saved.pass) return saved;
-      } catch (e) {}
-      return { user: 'admin', pass: '1234' };
-    };
-
-    const getLocalCheckins = () => {
-      try {
-        const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.checkins));
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    };
-
-    const saveLocalCheckins = (arr) => {
-      try {
-        localStorage.setItem(STORAGE_KEYS.checkins, JSON.stringify(arr));
-      } catch (e) {
-        console.warn('LocalStorage quota warning:', e);
-      }
-    };
-
-    let currentCheckins = getLocalCheckins();
-    let lastUploadedPhotoUrl = '';
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    // Hide Admin button when opened via Guest QR code
+    if (isGuestMode) {
+      adminToggleBtn.classList.add('hidden');
     }
 
-    function updateSyncBadge() {
-      const badge = $('syncBadge');
-      if (getScriptUrl()) {
-        badge.textContent = 'Live Google Sheets & Drive sync active';
-        badge.classList.remove('warn');
-      } else {
-        badge.textContent = 'Local mode — add /exec URL in Settings';
-        badge.classList.add('warn');
+    // Utility: status message
+    function showStatus(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'status-msg ' + (type === 'ok' ? 'status-ok' : type === 'err' ? 'status-err' : 'status-info');
+    }
+
+    // Utility: apply visual config
+    function applyConfig(cfg) {
+      const dateVal = (cfg && cfg.eventDate) || localStorage.getItem(KEY_EVENT_DATE) || 'December 26, 2026';
+      eventDateBadge.textContent = dateVal;
+
+      const bgVal = (cfg && cfg.bgUrl) || localStorage.getItem(KEY_BG_URL) || '';
+      if (bgVal) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(20,10,12,0.45), rgba(20,10,12,0.45)), url('${bgVal}')`;
       }
     }
 
-    function renderCountsAndLog() {
-      const count = currentCheckins.length;
-      $('totalCountLabel').textContent = `Total Checked In: ${count}`;
-      $('adminTotalLabel').textContent = `Total recorded: ${count} guest${count === 1 ? '' : 's'}`;
+    // Load central settings from Google Sheet (if API URL is set)
+    async function loadCentralConfig() {
+      applyConfig({});
+      updateSyncIndicator();
+      updateLocalCount();
 
-      const tbody = $('logTableBody');
-      if (!count) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No check-ins recorded yet.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = currentCheckins.map((row) => {
-        const photoCell = row.photoUrl
-          ? `<a href="${escapeHtml(row.photoUrl)}" target="_blank" rel="noopener">View</a>`
-          : '—';
-        return `
-          <tr>
-            <td>${escapeHtml(row.name)}</td>
-            <td>${escapeHtml(row.trunk)}</td>
-            <td>${escapeHtml(row.level)}</td>
-            <td>${escapeHtml(row.timestamp)}</td>
-            <td>${photoCell}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function fetchRemoteCheckins() {
-      const url = getScriptUrl();
-      if (!url) return;
+      if (!activeScriptUrl) return;
       try {
-        const res = await fetch(`${url}?action=list`, { method: 'GET' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const res = await fetch(`${activeScriptUrl}?action=getConfig`);
         const data = await res.json();
-        if (data && data.ok && Array.isArray(data.rows)) {
-          currentCheckins = data.rows;
-          saveLocalCheckins(currentCheckins);
-          renderCountsAndLog();
+        if (data.status === 'ok' && data.config) {
+          if (data.config.eventDate) localStorage.setItem(KEY_EVENT_DATE, data.config.eventDate);
+          if (data.config.bgUrl) localStorage.setItem(KEY_BG_URL, data.config.bgUrl);
+          if (data.config.adminUser) localStorage.setItem(KEY_ADMIN_USER, data.config.adminUser);
+          if (data.config.adminPass) localStorage.setItem(KEY_ADMIN_PASS, data.config.adminPass);
+          applyConfig(data.config);
         }
-      } catch (err) {
-        console.warn('Could not fetch remote check-ins:', err);
+      } catch (e) {
+        console.warn('Could not load central config:', e);
       }
     }
 
-    function applyBackground(src) {
-      $('bgLayer').style.backgroundImage = src ? `url("${src}")` : '';
+    function updateSyncIndicator() {
+      if (activeScriptUrl) {
+        syncIndicator.textContent = 'Connected to central attendance register';
+        syncIndicator.style.color = '#15803d';
+      } else {
+        syncIndicator.textContent = isGuestMode
+          ? 'Register not configured yet — contact organizer'
+          : 'Not connected yet — open Admin to paste /exec URL';
+        syncIndicator.style.color = '#b91c1c';
+      }
     }
 
-    function getQrTarget() {
-      return (localStorage.getItem(STORAGE_KEYS.qrUrl) || window.location.href).trim();
+    // Radio card visual toggle
+    document.querySelectorAll('input[name="attendeeLevel"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('levelBranchCard').classList.toggle('selected', radio.value === 'Branch' && radio.checked);
+        document.getElementById('levelFruitCard').classList.toggle('selected', radio.value === 'Fruit' && radio.checked);
+      });
+    });
+
+    // CORS-safe POST helper (uses text/plain to bypass preflight)
+    async function postToSheet(payload) {
+      const res = await fetch(activeScriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
     }
 
-    function renderQr() {
-      const container = $('qrDisplay');
-      container.innerHTML = '';
-      const target = getQrTarget();
-      if (typeof QRCode === 'undefined') {
-        container.textContent = 'QR library failed to load. Check your internet connection.';
+    // Guest Check-In Submission
+    document.getElementById('checkinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const trunkBranch = document.getElementById('trunkBranch').value.trim();
+      const attendeeLevel = document.querySelector('input[name="attendeeLevel"]:checked').value;
+      const fullName = document.getElementById('fullName').value.trim();
+
+      if (!trunkBranch || !fullName) {
+        showStatus('guestStatus', 'Please select your Trunk Branch and enter your full name.', 'err');
         return;
       }
-      new QRCode(container, {
-        text: target,
-        width: 220,
-        height: 220,
-        colorDark: '#681824',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.H
-      });
-      $('qrUrlNote').textContent = target;
-    }
 
-    function downloadQrPng() {
-      renderQr();
-      setTimeout(() => {
-        const canvas = $('qrDisplay').querySelector('canvas');
-        const img = $('qrDisplay').querySelector('img');
-        const url = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
-        if (!url) return;
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'palma-family-reunion-qr.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }, 150);
-    }
-
-    function compressImage(file, maxWidth = 1280, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function openModal(id) { $(id).classList.add('open'); }
-    function closeModal(id) { $(id).classList.remove('open'); }
-
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
-    });
-
-    document.querySelectorAll('.level-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('.level-card').forEach((c) => c.classList.remove('selected'));
-        card.classList.add('selected');
-        const radio = card.querySelector('input[type="radio"]');
-        if (radio) radio.checked = true;
-        $('levelError').classList.remove('show');
-      });
-    });
-
-    $('checkinForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const trunk = $('trunkSelect').value.trim();
-      const levelEl = document.querySelector('input[name="attendeeLevel"]:checked');
-      const level = levelEl ? levelEl.value : '';
-      const name = $('fullNameInput').value.trim();
-
-      $('trunkError').classList.toggle('show', !trunk);
-      $('levelError').classList.toggle('show', !level);
-      $('nameError').classList.toggle('show', !name);
-      $('submitError').classList.remove('show');
-
-      if (!trunk || !level || !name) return;
-
-      const btn = $('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-
-      let entry = {
-        name,
-        trunk,
-        level,
-        photoUrl: lastUploadedPhotoUrl,
-        timestamp: new Date().toLocaleString()
+      const entry = {
+        action: 'checkin',
+        timestamp: new Date().toLocaleString(),
+        fullName,
+        trunkBranch,
+        attendeeLevel
       };
 
-      const scriptUrl = getScriptUrl();
-      if (scriptUrl) {
+      // Always keep a local backup
+      const local = JSON.parse(localStorage.getItem(KEY_LOCAL_LOG) || '[]');
+      local.push(entry);
+      localStorage.setItem(KEY_LOCAL_LOG, JSON.stringify(local));
+      updateLocalCount();
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      if (activeScriptUrl) {
         try {
-          const res = await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ name, trunk, level, photoUrl: lastUploadedPhotoUrl })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          if (data && data.ok && data.entry) entry = data.entry;
+          const result = await postToSheet(entry);
+          if (result.status === 'ok') {
+            showStatus('guestStatus', `Welcome, ${fullName}! Your check-in has been recorded.`, 'ok');
+            document.getElementById('checkinForm').reset();
+            document.getElementById('levelBranchCard').classList.add('selected');
+            document.getElementById('levelFruitCard').classList.remove('selected');
+          } else {
+            showStatus('guestStatus', 'Saved locally, but Sheet returned an error: ' + (result.message || 'Unknown'), 'err');
+          }
         } catch (err) {
-          console.warn('Remote submit fallback:', err);
-          $('submitError').textContent = 'Saved locally (check your internet connection).';
-          $('submitError').classList.add('show');
+          showStatus('guestStatus', 'Saved locally on this phone. Sync failed — please check connection.', 'err');
         }
+      } else {
+        showStatus('guestStatus', `Saved locally for ${fullName} (central Sheet URL not connected yet).`, 'info');
       }
 
-      currentCheckins.unshift(entry);
-      saveLocalCheckins(currentCheckins);
-      renderCountsAndLog();
-
-      $('confirmSummary').innerHTML = `
-        <div><strong>Name:</strong> ${escapeHtml(entry.name)}</div>
-        <div><strong>Trunk:</strong> ${escapeHtml(entry.trunk)}</div>
-        <div><strong>Level:</strong> ${escapeHtml(entry.level)}</div>
-        <div><strong>Checked In:</strong> ${escapeHtml(entry.timestamp)}</div>
-        ${entry.photoUrl ? `<div><strong>Photo:</strong> <a href="${escapeHtml(entry.photoUrl)}" target="_blank" rel="noopener">Saved in Google Drive</a></div>` : ''}
-      `;
-
-      lastUploadedPhotoUrl = '';
-      $('checkinForm').style.display = 'none';
-      $('confirmBox').classList.add('show');
-      btn.disabled = false;
-      btn.textContent = 'Check In Attendance';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Check In Now';
     });
 
-    $('checkInAnotherBtn').addEventListener('click', () => {
-      $('checkinForm').reset();
-      document.querySelectorAll('.level-card').forEach((c) => c.classList.remove('selected'));
-      $('cameraPreview').style.display = 'none';
-      $('cameraStatus').textContent = '';
-      lastUploadedPhotoUrl = '';
-      $('confirmBox').classList.remove('show');
-      $('checkinForm').style.display = 'block';
+    // View Navigation
+    function showView(view) {
+      guestCard.classList.toggle('hidden', view !== 'guest');
+      loginCard.classList.toggle('hidden', view !== 'login');
+      adminCard.classList.toggle('hidden', view !== 'admin');
+    }
+
+    adminToggleBtn.addEventListener('click', () => showView('login'));
+    document.getElementById('cancelLoginBtn').addEventListener('click', () => showView('guest'));
+    document.getElementById('logoutBtn').addEventListener('click', () => showView('guest'));
+
+    // Admin Login
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const savedUser = localStorage.getItem(KEY_ADMIN_USER) || 'admin';
+      const savedPass = localStorage.getItem(KEY_ADMIN_PASS) || '1234';
+
+      if (user === savedUser && pass === savedPass) {
+        document.getElementById('scriptUrlInput').value = localStorage.getItem(KEY_SCRIPT_URL) || activeScriptUrl;
+        document.getElementById('eventDateInput').value = localStorage.getItem(KEY_EVENT_DATE) || 'December 26, 2026';
+        document.getElementById('bgUrlInput').value = localStorage.getItem(KEY_BG_URL) || '';
+        document.getElementById('newAdminUser').value = savedUser;
+        renderQrCode();
+        refreshSheetCount();
+        showView('admin');
+        document.getElementById('loginForm').reset();
+      } else {
+        showStatus('loginStatus', 'Invalid username or password.', 'err');
+      }
     });
 
-    const openCameraBtn = $('openCameraBtn');
-    const cameraInput = $('cameraInput');
-    const cameraStatus = $('cameraStatus');
-    const cameraPreview = $('cameraPreview');
+    // Generate Guest QR Code with ?guest=1&api=...
+    function getGuestUrl() {
+      const base = window.location.origin + window.location.pathname;
+      const api = document.getElementById('scriptUrlInput').value.trim() || activeScriptUrl;
+      return api ? `${base}?guest=1&api=${encodeURIComponent(api)}` : `${base}?guest=1`;
+    }
 
-    openCameraBtn.addEventListener('click', () => cameraInput.click());
+    function renderQrCode() {
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+      const url = getGuestUrl();
+      document.getElementById('qrUrlPreview').textContent = url;
+      qrInstance = new QRCode(container, {
+        text: url,
+        width: 190,
+        height: 190,
+        colorDark: '#1f2937',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
 
-    cameraInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    // Save Settings & Sync to Sheet
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      const eventDate = document.getElementById('eventDateInput').value.trim() || 'December 26, 2026';
+      const bgUrl = document.getElementById('bgUrlInput').value.trim();
 
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl) {
-        cameraStatus.textContent = 'Connect the Google Sheets /exec URL in Admin Settings first.';
-        cameraInput.value = '';
+      activeScriptUrl = url;
+      localStorage.setItem(KEY_SCRIPT_URL, url);
+      localStorage.setItem(KEY_EVENT_DATE, eventDate);
+      localStorage.setItem(KEY_BG_URL, bgUrl);
+
+      applyConfig({ eventDate, bgUrl });
+      updateSyncIndicator();
+      renderQrCode();
+
+      if (!url) {
+        showStatus('adminStatus', 'Saved locally. Paste your /exec URL to enable central sync.', 'info');
         return;
       }
-
-      openCameraBtn.disabled = true;
-      openCameraBtn.textContent = 'Uploading to Google Drive...';
-      cameraStatus.textContent = 'Compressing photo for fast upload...';
 
       try {
-        const dataUrl = await compressImage(file);
-        cameraPreview.src = dataUrl;
-        cameraPreview.style.display = 'block';
-
-        const guestName = ($('fullNameInput').value || 'Guest').trim();
-        const res = await fetch(scriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'uploadPhoto', guestName, mimeType: 'image/jpeg', data: dataUrl })
+        const res = await postToSheet({
+          action: 'saveConfig',
+          config: {
+            eventDate,
+            bgUrl,
+            adminUser: localStorage.getItem(KEY_ADMIN_USER) || 'admin',
+            adminPass: localStorage.getItem(KEY_ADMIN_PASS) || '1234'
+          }
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const result = await res.json();
-        if (result && result.ok && result.fileUrl) {
-          lastUploadedPhotoUrl = result.fileUrl;
-          cameraStatus.innerHTML = 'Saved to Admin Google Drive! <a href="' + escapeHtml(result.fileUrl) + '" target="_blank" rel="noopener">View Photo</a>';
+        if (res.status === 'ok') {
+          showStatus('adminStatus', 'Settings saved & synced centrally! QR code is ready.', 'ok');
+          refreshSheetCount();
         } else {
-          cameraStatus.textContent = 'Upload failed: ' + ((result && result.error) || 'Unknown error');
+          showStatus('adminStatus', 'Sync error: ' + (res.message || 'Check Apps Script deployment.'), 'err');
         }
       } catch (err) {
-        cameraStatus.textContent = 'Upload error: check your internet connection and try again.';
-      } finally {
-        openCameraBtn.disabled = false;
-        openCameraBtn.textContent = 'Open Camera & Upload to Drive';
-        cameraInput.value = '';
+        showStatus('adminStatus', 'Could not reach Apps Script URL. Verify it ends in /exec and access is set to Anyone.', 'err');
       }
     });
 
-    $('openQrBtn').addEventListener('click', () => { renderQr(); openModal('qrModal'); });
-    $('downloadQrBtn').addEventListener('click', downloadQrPng);
-    $('downloadQrSettingsBtn').addEventListener('click', downloadQrPng);
-
-    $('openSettingsBtn').addEventListener('click', () => {
-      $('loginUser').value = '';
-      $('loginPass').value = '';
-      $('loginError').classList.remove('show');
-      openModal('loginModal');
-    });
-
-    $('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const creds = getCreds();
-      if ($('loginUser').value.trim() === creds.user && $('loginPass').value === creds.pass) {
-        closeModal('loginModal');
-        $('scriptUrlInput').value = getScriptUrl();
-        $('qrTargetInput').value = getQrTarget();
-        $('newAdminUser').value = creds.user;
-        $('newAdminPass').value = '';
-        $('credsMsg').textContent = '';
-        $('clearConfirmBox').style.display = 'none';
-        renderCountsAndLog();
-        fetchRemoteCheckins();
-        openModal('settingsModal');
-      } else {
-        $('loginError').classList.add('show');
-      }
-    });
-
-    $('logoutBtn').addEventListener('click', () => closeModal('settingsModal'));
-
-    $('saveScriptUrlBtn').addEventListener('click', async () => {
-      const val = $('scriptUrlInput').value.trim();
-      if (val) localStorage.setItem(STORAGE_KEYS.scriptUrl, val);
-      else localStorage.removeItem(STORAGE_KEYS.scriptUrl);
-      updateSyncBadge();
-      $('syncStatusNote').textContent = val ? 'Saved! Syncing attendance from Google Sheet...' : 'Cleared. Running in local mode.';
-      await fetchRemoteCheckins();
-      if (val) $('syncStatusNote').textContent = 'Synced with Google Sheets & Drive.';
-    });
-
-    $('refreshLogBtn').addEventListener('click', fetchRemoteCheckins);
-
-    $('exportCsvBtn').addEventListener('click', () => {
-      const headers = ['Name', 'Trunk', 'Level', 'Timestamp', 'Photo URL'];
-      const rows = currentCheckins.map((r) => [r.name, r.trunk, r.level, r.timestamp, r.photoUrl || '']
-        .map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'palma-family-reunion-attendance.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    $('clearPromptBtn').addEventListener('click', () => { $('clearConfirmBox').style.display = 'block'; });
-    $('cancelClearBtn').addEventListener('click', () => { $('clearConfirmBox').style.display = 'none'; });
-
-    $('confirmClearBtn').addEventListener('click', async () => {
-      const scriptUrl = getScriptUrl();
-      if (scriptUrl) {
-        try {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'clear' })
-          });
-        } catch (err) {
-          console.warn('Remote clear failed:', err);
-        }
-      }
-      currentCheckins = [];
-      saveLocalCheckins([]);
-      renderCountsAndLog();
-      $('clearConfirmBox').style.display = 'none';
-    });
-
-    $('bgFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try { localStorage.setItem(STORAGE_KEYS.bg, reader.result); } catch (err) {}
-        applyBackground(reader.result);
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $('applyBgUrlBtn').addEventListener('click', () => {
-      const url = $('bgUrlInput').value.trim();
-      if (!url) return;
-      localStorage.setItem(STORAGE_KEYS.bg, url);
-      applyBackground(url);
-    });
-
-    $('resetBgBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.bg);
-      applyBackground('');
-    });
-
-    $('updateQrBtn').addEventListener('click', () => {
-      const url = $('qrTargetInput').value.trim();
-      if (url) localStorage.setItem(STORAGE_KEYS.qrUrl, url);
-      renderQr();
-    });
-
-    $('saveCredsBtn').addEventListener('click', () => {
-      const u = $('newAdminUser').value.trim();
-      const p = $('newAdminPass').value;
-      if (!u || !p) {
-        $('credsMsg').textContent = 'Enter both a new username and password/PIN.';
+    // Update Credentials
+    document.getElementById('saveCredsBtn').addEventListener('click', async () => {
+      const u = document.getElementById('newAdminUser').value.trim() || 'admin';
+      const p = document.getElementById('newAdminPass').value;
+      if (!p) {
+        showStatus('adminStatus', 'Enter a new password to update credentials.', 'err');
         return;
       }
-      localStorage.setItem(STORAGE_KEYS.creds, JSON.stringify({ user: u, pass: p }));
-      $('credsMsg').textContent = 'Credentials updated successfully.';
-      $('newAdminPass').value = '';
+      localStorage.setItem(KEY_ADMIN_USER, u);
+      localStorage.setItem(KEY_ADMIN_PASS, p);
+      if (activeScriptUrl) {
+        try {
+          await postToSheet({
+            action: 'saveConfig',
+            config: {
+              eventDate: localStorage.getItem(KEY_EVENT_DATE) || 'December 26, 2026',
+              bgUrl: localStorage.getItem(KEY_BG_URL) || '',
+              adminUser: u,
+              adminPass: p
+            }
+          });
+        } catch (e) {}
+      }
+      document.getElementById('newAdminPass').value = '';
+      showStatus('adminStatus', 'Admin credentials updated.', 'ok');
     });
 
-    applyBackground(localStorage.getItem(STORAGE_KEYS.bg) || '');
-    updateSyncBadge();
-    renderCountsAndLog();
-    fetchRemoteCheckins();
+    // QR Download & Copy
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const canvas = document.querySelector('#qrcode canvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'palma-reunion-2026-guest-qr.png';
+      a.click();
+    });
+
+    document.getElementById('copyQrLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(getGuestUrl());
+        showStatus('adminStatus', 'Guest link copied to clipboard.', 'ok');
+      } catch (e) {
+        showStatus('adminStatus', 'Select and copy the link shown under the QR code.', 'info');
+      }
+    });
+
+    // Register Counts & CSV
+    function updateLocalCount() {
+      const local = JSON.parse(localStorage.getItem(KEY_LOCAL_LOG) || '[]');
+      document.getElementById('localCount').textContent = local.length;
+    }
+
+    async function refreshSheetCount() {
+      if (!activeScriptUrl) {
+        document.getElementById('sheetCount').textContent = 'Not linked';
+        return;
+      }
+      try {
+        const res = await fetch(`${activeScriptUrl}?action=getAttendance`);
+        const data = await res.json();
+        document.getElementById('sheetCount').textContent = data.status === 'ok' ? data.entries.length : 'Error';
+      } catch (e) {
+        document.getElementById('sheetCount').textContent = 'Offline';
+      }
+    }
+
+    document.getElementById('refreshCountBtn').addEventListener('click', refreshSheetCount);
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const local = JSON.parse(localStorage.getItem(KEY_LOCAL_LOG) || '[]');
+      if (!local.length) {
+        showStatus('adminStatus', 'No local backup entries to export.', 'info');
+        return;
+      }
+      const header = ['Timestamp', 'Full Name', 'Trunk Branch', 'Attendee Level'];
+      const rows = local.map(r => [r.timestamp, r.fullName, r.trunkBranch, r.attendeeLevel]
+        .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'palma-reunion-2026-local-backup.csv';
+      a.click();
+    });
+
+    document.getElementById('clearLocalBtn').addEventListener('click', () => {
+      if (!confirm('Clear local backup entries on this device? (Your Google Sheet will NOT be deleted.)')) return;
+      localStorage.removeItem(KEY_LOCAL_LOG);
+      updateLocalCount();
+      showStatus('adminStatus', 'Local backup cleared.', 'ok');
+    });
+
+    window.addEventListener('DOMContentLoaded', loadCentralConfig);
   </script>
 </body>
 </html>
