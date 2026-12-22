@@ -419,13 +419,23 @@
       el.textContent = msg;
       el.className = 'status-msg ' + (type === 'ok' ? 'status-ok' : type === 'err' ? 'status-err' : 'status-info');
     }
-
+// Converts a normal Google Drive share link into a direct background image URL
+function normalizeBgUrl(url) {
+  if (!url) return '';
+  const clean = url.trim();
+  const match = clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (match && clean.includes('drive.google.com')) {
+    return `https://lh3.googleusercontent.com/d/${match[1]}`;
+  }
+  return clean;
+}
     // Utility: apply visual config
     function applyConfig(cfg) {
       const dateVal = (cfg && cfg.eventDate) || localStorage.getItem(KEY_EVENT_DATE) || 'December 26, 2026';
       eventDateBadge.textContent = dateVal;
 
-      const bgVal = (cfg && cfg.bgUrl) || localStorage.getItem(KEY_BG_URL) || '';
+      const rawBg = (cfg && cfg.bgUrl) || localStorage.getItem(KEY_BG_URL) || '';
+const bgVal = normalizeBgUrl(rawBg);
       if (bgVal) {
         document.body.style.backgroundImage = `linear-gradient(rgba(20,10,12,0.45), rgba(20,10,12,0.45)), url('${bgVal}')`;
       }
